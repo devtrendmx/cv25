@@ -4,900 +4,1065 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devtrend Soluciones - Consultoría Especializada</title>
+    <title>Devtrendmx | Consultoría IT y soluciones a medida</title>
+    <meta name="description" content="Consultor independiente en implementación de sistemas, automatización con n8n y Python, reportes ejecutivos e integraciones. Conoce los proyectos de Devtrendmx.">
+    <meta name="theme-color" content="#0B1B2B">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Devtrendmx | Consultoría IT y soluciones a medida">
+    <meta property="og:description" content="Automatización, reportes, integraciones y software a medida para hacer crecer tu negocio.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1B2B'/%3E%3Cpath d='M20 15h24v9H28v5h13v9H28v11h-8V15z' fill='%2340B192'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'primary': '#57697b',
-                        'light-gray': '#DBE3E8',
-                        'pastel': '#E8BEEE',
-                        'neutral': '#EAEAEC',
-                        'accent': '#40B192'
+                        ink: '#0B1B2B',
+                        'ink-2': '#12293D',
+                        accent: '#40B192',
+                        'accent-dark': '#2E8F75',
+                        'accent-soft': '#E8F6F1',
+                        surface: '#F6F8FA',
+                        muted: '#5B6B7B'
                     },
                     fontFamily: {
-                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -14px rgba(11, 27, 43, 0.14)',
+                        lift: '0 26px 50px -20px rgba(11, 27, 43, 0.32)'
                     }
                 }
             }
-        }
+        };
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        .fade-in {
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #40B192;
+            color: #0B1B2B;
+        }
+
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #2E8F75;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.035em;
+            color: #0B1B2B;
+        }
+
+        .section-lead {
+            margin-top: 1rem;
+            max-width: 42rem;
+            color: #5B6B7B;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        /* Hero atmosphere */
+        .hero-glow {
+            background:
+                radial-gradient(60% 55% at 12% 0%, rgba(64, 177, 146, .22), transparent 70%),
+                radial-gradient(50% 45% at 92% 18%, rgba(56, 110, 150, .35), transparent 72%);
+        }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+            mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(100deg, #7FE3C6, #40B192 60%, #8ED1E8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .link-underline {
+            position: relative;
+        }
+
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: #40B192;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .3s ease;
+        }
+
+        .link-underline:hover::after,
+        .link-underline.is-active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Reveal on scroll (solo si JS está disponible) */
+        .js [data-reveal] {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+            transition-delay: var(--delay, 0s);
         }
 
-        .fade-in.visible {
+        .js [data-reveal].is-visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
         }
 
-        .slide-in-left {
-            opacity: 0;
-            transform: translateX(-50px);
-            transition: all 0.8s ease-out;
+        .js .grid-reveal [data-reveal]:nth-child(2) { --delay: .07s; }
+        .js .grid-reveal [data-reveal]:nth-child(3) { --delay: .14s; }
+        .js .grid-reveal [data-reveal]:nth-child(4) { --delay: .21s; }
+        .js .grid-reveal [data-reveal]:nth-child(5) { --delay: .28s; }
+        .js .grid-reveal [data-reveal]:nth-child(6) { --delay: .35s; }
+
+        /* Interactive cards */
+        .card-hover {
+            transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .35s ease;
         }
 
-        .slide-in-left.visible {
-            opacity: 1;
-            transform: translateX(0);
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 26px 50px -22px rgba(11, 27, 43, .28);
         }
 
-        .slide-in-right {
-            opacity: 0;
-            transform: translateX(50px);
-            transition: all 0.8s ease-out;
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto auto 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #40B192, transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s ease;
         }
 
-        .slide-in-right.visible {
-            opacity: 1;
-            transform: translateX(0);
+        .service-card:hover::before {
+            transform: scaleX(1);
         }
 
-        .hover-scale {
-            transition: transform 0.3s ease;
+        /* Dashboard mock */
+        .chart-bar {
+            flex: 1;
+            height: var(--h);
+            min-width: 6px;
+            border-radius: 4px 4px 2px 2px;
+            background: linear-gradient(to top, rgba(64, 177, 146, .25), #40B192);
+            transform-origin: bottom;
+            animation: barGrow .9s cubic-bezier(.22, 1, .36, 1) both;
         }
 
-        .hover-scale:hover {
-            transform: scale(1.05);
+        .chart-bar:nth-child(1) { animation-delay: .1s; }
+        .chart-bar:nth-child(2) { animation-delay: .18s; }
+        .chart-bar:nth-child(3) { animation-delay: .26s; }
+        .chart-bar:nth-child(4) { animation-delay: .34s; }
+        .chart-bar:nth-child(5) { animation-delay: .42s; }
+        .chart-bar:nth-child(6) { animation-delay: .5s; }
+        .chart-bar:nth-child(7) { animation-delay: .58s; }
+        .chart-bar:nth-child(8) { animation-delay: .66s; }
+
+        @keyframes barGrow {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
         }
 
-        .gradient-bg {
-            background: linear-gradient(135deg, #57697b 0%, #40B192 100%);
+        .float-chip {
+            animation: floaty 5s ease-in-out infinite;
         }
 
-        .pulse {
-            animation: pulse 2s infinite;
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
 
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        .carousel {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .carousel-track {
-            display: inline-flex;
-            animation: scroll 20s linear infinite;
-        }
-
-        .carousel-track:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        .logo-item {
-            flex-shrink: 0;
-            width: 120px;
-            height: 80px;
-            margin: 0 20px;
+        /* Project thumbnails: mocks consistentes, sin imágenes externas */
+        .project-thumb {
+            position: relative;
+            height: 11.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .project-thumb::after {
+            content: '';
+            position: absolute;
+            width: 14rem;
+            height: 14rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .14);
+            filter: blur(30px);
+            right: -3rem;
+            top: -5rem;
+        }
+
+        .thumb-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .10) 1px, transparent 1px);
+            background-size: 26px 26px;
+            -webkit-mask-image: linear-gradient(135deg, #000, transparent 75%);
+            mask-image: linear-gradient(135deg, #000, transparent 75%);
+        }
+
+        .thumb-icon {
+            position: relative;
+            z-index: 1;
+            font-size: 3.6rem;
+            color: rgba(255, 255, 255, .92);
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .18));
+            transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .project-card:hover .thumb-icon {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .thumb-label {
+            position: absolute;
+            z-index: 1;
+            left: 1.25rem;
+            bottom: 1rem;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            color: rgba(255, 255, 255, .8);
+        }
+
+        .thumb-1 { background: linear-gradient(135deg, #0F766E, #2DD4BF); }
+        .thumb-2 { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+        .thumb-3 { background: linear-gradient(135deg, #7C2D12, #EA580C); }
+        .thumb-4 { background: linear-gradient(135deg, #312E81, #7C3AED); }
+        .thumb-5 { background: linear-gradient(135deg, #155E75, #0891B2); }
+        .thumb-6 { background: linear-gradient(135deg, #3F3F46, #0F172A); }
+
+        /* Tech marquee */
+        .marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 36s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            to { transform: translateX(-50%); }
+        }
+
+        .logo-item {
+            flex: 0 0 auto;
+            width: 116px;
+            height: 76px;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid #E6ECF0;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(11, 27, 43, .05);
+            transition: transform .3s ease, box-shadow .3s ease;
         }
 
         .logo-item:hover {
-            transform: scale(1.1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(11, 27, 43, .1);
         }
 
         .logo-item img {
-            max-width: 80px;
-            max-height: 50px;
+            max-width: 72px;
+            max-height: 42px;
             object-fit: contain;
             filter: grayscale(100%);
-            transition: filter 0.3s ease;
+            transition: filter .3s ease;
         }
 
         .logo-item:hover img {
             filter: grayscale(0%);
         }
+
+        .site-nav {
+            transition: box-shadow .3s ease, background-color .3s ease;
+        }
+
+        .site-nav.is-scrolled {
+            background-color: rgba(255, 255, 255, .97);
+            box-shadow: 0 10px 30px rgba(11, 27, 43, .08);
+        }
+
+        #mobile-menu:not(.hidden) {
+            animation: menuIn .25s ease-out;
+        }
+
+        @keyframes menuIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body class="font-sans bg-neutral text-primary">
+<body class="bg-white text-ink font-sans">
+
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+    <nav class="site-nav fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <img src="images/logo.png" alt="NetSuite Logo" class="h-12 w-auto">
+            <div class="flex items-center justify-between h-[76px]">
+                <a href="#inicio" class="flex items-center" aria-label="Devtrendmx - Inicio">
+                    <img src="images/logo.png" alt="Devtrendmx" class="h-10 w-auto">
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="link-underline text-sm font-medium text-ink/80 hover:text-accent transition-colors">Inicio</a>
+                    <a href="#servicios" class="link-underline text-sm font-medium text-ink/80 hover:text-accent transition-colors">Servicios</a>
+                    <a href="#nosotros" class="link-underline text-sm font-medium text-ink/80 hover:text-accent transition-colors">Sobre mí</a>
+                    <a href="#portafolio" class="link-underline text-sm font-medium text-ink/80 hover:text-accent transition-colors">Proyectos</a>
+                    <a href="soluciones.html" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Soluciones</a>
+                    <a href="#contacto" class="link-underline text-sm font-medium text-ink/80 hover:text-accent transition-colors">Contacto</a>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="text-primary hover:text-accent transition-colors">Inicio</a>
-                    <a href="#servicios" class="text-primary hover:text-accent transition-colors">Servicios</a>
-                    <a href="#nosotros" class="text-primary hover:text-accent transition-colors">Nosotros</a>
-                    <a href="#portafolio" class="text-primary hover:text-accent transition-colors">Portafolio</a>
-                    <a href="#contacto" class="text-primary hover:text-accent transition-colors">Contacto</a>
+
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-accent hover:text-ink transition-colors">
+                        Hablemos
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                    <button id="menu-toggle" type="button" class="md:hidden w-11 h-11 rounded-xl border border-slate-200 text-ink flex items-center justify-center" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+                    </button>
                 </div>
-                <button class="md:hidden text-primary">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden absolute top-full inset-x-0 bg-white border-b border-slate-100 shadow-soft">
+            <div class="px-4 sm:px-6 py-5 flex flex-col gap-1">
+                <a href="#inicio" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Inicio</a>
+                <a href="#servicios" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Servicios</a>
+                <a href="#nosotros" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Sobre mí</a>
+                <a href="#portafolio" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Proyectos</a>
+                <a href="soluciones.html" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Soluciones</a>
+                <a href="#contacto" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Contacto</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="min-h-screen flex items-center gradient-bg text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="fade-in">
-                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                        Menos procesos manuales.
-                        <span class="text-accent"></span>
-                        Más resultados.
+    <!-- Hero -->
+    <section id="inicio" class="relative overflow-hidden bg-ink text-white pt-32 pb-0">
+        <div class="absolute inset-0 hero-glow" aria-hidden="true"></div>
+        <div class="absolute inset-0 grid-pattern" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center pb-16 md:pb-20">
+                <div data-reveal>
+                    <div class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-semibold text-accent">
+                        <span class="relative flex h-2 w-2">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 animate-ping"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+                        </span>
+                        Disponible para nuevos proyectos
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.08] mt-7">
+                        Menos procesos manuales.<br>
+                        <span class="text-gradient">Más resultados.</span>
                     </h1>
-                    <p class="text-xl mb-8 text-white/90 leading-relaxed">
-                        Especialistas en implementación, personalización y optimización de Soluciones en IT.
-                        Llevamos tu negocio al siguiente nivel con soluciones tecnológicas innovadoras.
+
+                    <p class="mt-6 text-lg leading-relaxed text-white/70 max-w-xl">
+                        Soy el consultor detrás de <strong class="text-white font-semibold">Devtrendmx</strong>. Implemento,
+                        automatizo y optimizo sistemas para que tu equipo trabaje con datos claros y decisiones mejor
+                        informadas.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button
-                            class="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-lg font-semibold transition-all hover-scale">
-                            Solicitar Consulta Gratuita
-                        </button>
-                        <button
-                            class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-lg font-semibold transition-all">
-                            Ver Nuestros Servicios
-                        </button>
+
+                    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+                        <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-accent text-ink font-display font-bold px-7 py-4 rounded-xl hover:bg-accent-dark hover:text-white transition-colors">
+                            Hablemos de tu proyecto
+                            <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                        </a>
+                        <a href="#portafolio" class="inline-flex items-center justify-center gap-2 border border-white/25 text-white font-semibold px-7 py-4 rounded-xl hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            Ver mis proyectos
+                        </a>
+                    </div>
+
+                    <div class="mt-10 flex items-center gap-4 text-sm text-white/50">
+                        <div class="flex -space-x-2">
+                            <span class="w-9 h-9 rounded-full bg-accent/25 border-2 border-ink flex items-center justify-center text-xs font-bold text-accent">IT</span>
+                            <span class="w-9 h-9 rounded-full bg-sky-400/25 border-2 border-ink flex items-center justify-center text-xs font-bold text-sky-300">BI</span>
+                            <span class="w-9 h-9 rounded-full bg-violet-400/25 border-2 border-ink flex items-center justify-center text-xs font-bold text-violet-300">IA</span>
+                        </div>
+                        <p>Reportes, integraciones y automatización<br class="hidden sm:block"> en una sola implementación.</p>
                     </div>
                 </div>
-                <div class="slide-in-right">
-                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-accent">500+</div>
-                                <div class="text-sm text-white/80">Proyectos Completados</div>
+
+                <!-- Dashboard mock -->
+                <div class="relative" data-reveal>
+                    <div class="absolute -top-10 -left-10 w-72 h-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+
+                    <div class="relative rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-2xl overflow-hidden">
+                        <div class="flex items-center gap-2 px-5 py-4 border-b border-white/10">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                            <span class="ml-3 text-xs text-white/50 font-medium">panel.devtrendmx.mx / resumen</span>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-[.2em] text-white/45 font-semibold">Panel de control</p>
+                                    <h3 class="font-display text-xl font-bold mt-1">Resumen del proyecto</h3>
+                                </div>
+                                <span class="shrink-0 text-[11px] font-semibold text-accent bg-accent/15 border border-accent/30 rounded-full px-3 py-1">
+                                    <i class="fa-solid fa-circle text-[7px] mr-1" aria-hidden="true"></i> En vivo
+                                </span>
                             </div>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-accent">12+</div>
-                                <div class="text-sm text-white/80">Años de Experiencia</div>
+
+                            <div class="grid grid-cols-3 gap-3 mt-6">
+                                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                                    <p class="text-[10px] text-white/50">Tiempo ahorrado</p>
+                                    <p class="font-display text-xl font-extrabold text-accent mt-1">-70%</p>
+                                </div>
+                                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                                    <p class="text-[10px] text-white/50">Reportes activos</p>
+                                    <p class="font-display text-xl font-extrabold mt-1">24</p>
+                                </div>
+                                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                                    <p class="text-[10px] text-white/50">Integraciones</p>
+                                    <p class="font-display text-xl font-extrabold mt-1">12</p>
+                                </div>
                             </div>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-accent">80+</div>
-                                <div class="text-sm text-white/80">Clientes Satisfechos</div>
-                            </div>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-accent"> </div>
-                                <div class="text-sm text-white/80">Soporte Técnico</div>
+
+                            <div class="mt-5 rounded-xl bg-white/5 border border-white/10 p-4">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-xs text-white/60">Actividad de procesos</p>
+                                    <span class="text-[11px] font-semibold text-accent">↗ 38% este mes</span>
+                                </div>
+                                <div class="flex items-end gap-2 h-24 mt-4" aria-hidden="true">
+                                    <div class="chart-bar" style="--h: 38%"></div>
+                                    <div class="chart-bar" style="--h: 55%"></div>
+                                    <div class="chart-bar" style="--h: 42%"></div>
+                                    <div class="chart-bar" style="--h: 72%"></div>
+                                    <div class="chart-bar" style="--h: 60%"></div>
+                                    <div class="chart-bar" style="--h: 86%"></div>
+                                    <div class="chart-bar" style="--h: 68%"></div>
+                                    <div class="chart-bar" style="--h: 95%"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-white/35 mt-2">
+                                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="absolute -bottom-6 -left-2 sm:-left-8 rounded-xl bg-white text-ink shadow-lift p-3 flex items-center gap-3 float-chip">
+                        <span class="w-9 h-9 rounded-lg bg-accent-soft text-accent-dark flex items-center justify-center">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-display font-bold">Proceso automatizado</p>
+                            <p class="text-[11px] text-muted">Sin intervención manual</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats strip -->
+            <div class="border-t border-white/10 py-8 grid grid-cols-2 md:grid-cols-4 gap-6" data-reveal>
+                <div>
+                    <p class="font-display text-3xl md:text-4xl font-extrabold text-accent"><span class="stat-number" data-count="100">100</span>+</p>
+                    <p class="text-sm text-white/55 mt-1">Proyectos completados</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl md:text-4xl font-extrabold text-accent"><span class="stat-number" data-count="12">12</span>+</p>
+                    <p class="text-sm text-white/55 mt-1">Años de experiencia</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl md:text-4xl font-extrabold text-accent"><span class="stat-number" data-count="80">80</span>+</p>
+                    <p class="text-sm text-white/55 mt-1">Clientes satisfechos</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl md:text-4xl font-extrabold text-accent">1:1</p>
+                    <p class="text-sm text-white/55 mt-1">Atención personalizada</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="servicios" class="py-20 bg-white">
+    <!-- Services -->
+    <section id="servicios" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-4xl font-bold text-primary mb-4">Nuestros Servicios en IT</h2>
-                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    Ofrecemos soluciones completas para maximizar el potencial de tu Empresa
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+                <div class="max-w-2xl">
+                    <p class="eyebrow"><span class="w-6 h-px bg-accent"></span> Mis servicios</p>
+                    <h2 class="section-title mt-4">Lo que puedo hacer <span class="text-accent-dark">por tu negocio</span></h2>
+                </div>
+                <p class="section-lead lg:mb-1 lg:max-w-md">
+                    Soluciones a medida, enfocadas en quitar trabajo repetitivo y convertir tus datos en decisiones.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-cogs text-2xl text-accent"></i>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14 grid-reveal">
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">01</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Personalización de reportes</h3>
-                    <p class="text-gray-600 mb-4">
-                        Adaptamos tu sistema para que obtengas información clara, precisa y accionable, alineada a las
-                        necesidades de tu negocio.
-
+                    <h3 class="font-display text-lg font-bold mt-6">Personalización de reportes</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
+                        Adapto tu sistema para que obtengas información clara, precisa y accionable, alineada a tu negocio.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• Transformamos datos dispersos en reportes y dashboards que realmente aportan valor</li>
-                        <li>• Creación y ajuste de estructuras de información para reportes más consistentes y útiles
-                        </li>
-                        <li>• Construcción de reportes detallados, KPIs, visualizaciones interactivas y paneles
-                            ejecutivos</li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Dashboards y reportes con impacto real</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Estructuras de información consistentes</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> KPIs y paneles ejecutivos interactivos</li>
                     </ul>
-                </div>
+                </article>
 
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-code text-2xl text-accent"></i>
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">02</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Desarrollo de Scripts y Herramientas Personalizadas</h3>
-                    <p class="text-gray-600 mb-4">
-                        Creamos soluciones avanzadas a medida mediante scripting, integraciones y automatización
-                        inteligente.
+                    <h3 class="font-display text-lg font-bold mt-6">Scripts y herramientas a medida</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
+                        Creo soluciones mediante scripting, integraciones y automatización inteligente.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• Scripts de automatización</li>
-                        <li>• Integraciones personalizadas</li>
-                        <li>• Workflows avanzados</li>
-                        <li>• Optimización de rendimiento</li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Scripts de automatización</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Integraciones personalizadas</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Workflows avanzados y rendimiento</li>
                     </ul>
-                </div>
+                </article>
 
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-database text-2xl text-accent"></i>
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">03</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Gestión de Datos</h3>
-                    <p class="text-gray-600 mb-4">
-                        Importaciones y exportaciones masivas de datos, migración y limpieza de información empresarial.
+                    <h3 class="font-display text-lg font-bold mt-6">Gestión de datos</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
+                        Importaciones y exportaciones masivas, migración y limpieza de información empresarial.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• Migración de datos</li>
-                        <li>• Importaciones masivas</li>
-                        <li>• Limpieza y validación</li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Migración segura de datos</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Importaciones masivas</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Limpieza y validación</li>
                     </ul>
-                </div>
+                </article>
 
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-chart-line text-2xl text-accent"></i>
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">04</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Análisis y Optimización</h3>
-                    <p class="text-gray-600 mb-4">
-                        Análisis profundo de tu sistema actual y optimización para mejorar el rendimiento y la
-                        eficiencia.
+                    <h3 class="font-display text-lg font-bold mt-6">Análisis y optimización</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
+                        Analizo tu sistema actual y lo optimizo para ganar rendimiento y eficiencia.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• Auditoría de sistema</li>
-                        <li>• Optimización de procesos</li>
-                        <li>• Mejores prácticas</li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Auditoría de sistema</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Optimización de procesos</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Mejores prácticas</li>
                     </ul>
-                </div>
+                </article>
 
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-users text-2xl text-accent"></i>
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">05</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Capacitación y Soporte</h3>
-                    <p class="text-gray-600 mb-4">
-                        Entrenamiento completo para usuarios finales y soporte técnico continuo para tu equipo.
+                    <h3 class="font-display text-lg font-bold mt-6">Capacitación y soporte</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
+                        Entreno a tus usuarios y acompaño a tu equipo con soporte técnico continuo.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• Capacitación personalizada</li>
-                        <li>• Documentación técnica</li>
-                        <li>• Soporte </li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Capacitación personalizada</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Documentación técnica</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Soporte posterior</li>
                     </ul>
-                </div>
+                </article>
 
-                <div class="bg-light-gray/30 p-8 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fas fa-sync-alt text-2xl text-accent"></i>
+                <article class="service-card relative bg-surface border border-slate-100 rounded-2xl p-7 card-hover" data-reveal>
+                    <div class="flex items-start justify-between">
+                        <span class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
+                        <span class="font-display font-extrabold text-slate-200 text-lg">06</span>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Integración de Sistemas</h3>
-                    <p class="text-gray-600 mb-4">
+                    <h3 class="font-display text-lg font-bold mt-6">Integración de sistemas</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-3">
                         Pruebas de integración, preparación de scripts y conectividad con sistemas externos.
                     </p>
-                    <ul class="text-sm text-gray-500 space-y-1">
-                        <li>• APIs y conectores</li>
-                        <li>• Sincronización de datos</li>
-                        <li>• Testing de integración</li>
+                    <ul class="mt-5 space-y-2 text-sm text-muted">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> APIs y conectores</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Sincronización de datos</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Testing de integración</li>
                     </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="nosotros" class="relative py-24 bg-ink text-white overflow-hidden">
+        <div class="absolute -right-40 top-10 w-96 h-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+                <div class="relative mx-auto w-full max-w-sm" data-reveal>
+                    <div class="absolute -inset-4 rounded-[2.2rem] bg-accent/20 blur-2xl" aria-hidden="true"></div>
+                    <div class="relative rounded-[1.75rem] bg-white/5 border border-white/10 p-3 backdrop-blur">
+                        <!-- Sustituye este bloque por: <img src="images/tu-foto.jpg" alt="Tu nombre" class="w-full aspect-[4/5] object-cover rounded-[1.35rem]"> -->
+                        <div class="aspect-[4/5] rounded-[1.35rem] bg-gradient-to-br from-ink-2 to-[#1c4c56] flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center font-display text-4xl font-extrabold text-accent">DT</div>
+                            <p class="mt-5 text-xs tracking-widest uppercase text-white/40">Tu foto aquí</p>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-5 -right-2 sm:-right-6 rounded-xl bg-accent text-ink px-5 py-3 shadow-lift">
+                        <p class="font-display font-extrabold text-xl leading-none">12+</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider mt-1">Años de experiencia</p>
+                    </div>
+                </div>
+
+                <div data-reveal>
+                    <p class="eyebrow text-accent"><span class="w-6 h-px bg-accent"></span> Sobre mí</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight mt-4">
+                        El consultor detrás de <span class="text-gradient">Devtrendmx</span>
+                    </h2>
+                    <p class="mt-6 text-white/70 leading-relaxed">
+                        Trabajo de forma independiente, pero con la misma exigencia de un equipo completo: entiendo tu
+                        operación, detecto cuellos de botella y construyo la solución que realmente necesitas.
+                    </p>
+                    <p class="mt-4 text-white/60 leading-relaxed">
+                        Me especializo en implementar, optimizar y escalar sistemas empresariales que reducen tiempos
+                        operativos y mejoran la toma de decisiones. Cada proyecto empieza por lo mismo: escuchar.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">Implementación de sistemas</span>
+                        <span class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">Automatización</span>
+                        <span class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">Reportes y BI</span>
+                        <span class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">Scripts a medida</span>
+                        <span class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75">Gestión del cambio</span>
+                    </div>
+
+                    <blockquote class="mt-10 border-l-2 border-accent pl-5">
+                        <p class="font-display text-lg font-semibold text-white/90">
+                            "Una solución solo tiene valor si la persona que la usa la entiende y la aprovecha."
+                        </p>
+                        <footer class="mt-2 text-sm text-accent">— Mi forma de trabajar</footer>
+                    </blockquote>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="nosotros" class="py-20 bg-neutral">
+    <!-- Projects -->
+    <section id="portafolio" class="py-24 bg-surface">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="slide-in-left">
-                    <h2 class="text-4xl font-bold text-primary mb-6">Expertos en desarrollo e implementación</h2>
-                    <p class="text-lg text-gray-600 mb-6">
-                        Somos especialistas en implementar, optimizar y escalar sistemas empresariales que mejoran la
-                        eficiencia, reducen tiempos operativos y potencian la toma de decisiones.
-                    </p>
-                    <p class="text-gray-600 mb-8">
-                        Nuestro enfoque se centra en entender las necesidades específicas de cada cliente para
-                        desarrollar soluciones personalizadas que generen valor real y mejoren la eficiencia operativa.
-                    </p>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="font-semibold text-primary mb-2">Expertos en:</h4>
-                            <ul class="text-sm text-gray-600 space-y-1">
-                                <li>• Administración y optimización de sistemas </li>
-                                <li>• Integración de aplicaciones y automatización</li>
-                                <li>• Desarrollo y personalización de Reportes</li>
-                            </ul>
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+                <div class="max-w-2xl">
+                    <p class="eyebrow"><span class="w-6 h-px bg-accent"></span> Catálogo de soluciones</p>
+                    <h2 class="section-title mt-4">Proyectos que <span class="text-accent-dark">hablan por sí mismos</span></h2>
+                </div>
+                <p class="section-lead lg:mb-1 lg:max-w-md">
+                    Una muestra de lo que he construido: automatizaciones, datos y dispositivos trabajando juntos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14 grid-reveal">
+                <article class="project-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-1">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-diagram-project thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">AUTOMATIZACIÓN</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">n8n</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Python</span>
                         </div>
-                        <div>
-                            <h4 class="font-semibold text-primary mb-2">Especialidades</h4>
-                            <ul class="text-sm text-gray-600 space-y-1">
-                                <li>• Implementación y despliegue de sistemas</li>
-                                <li>• Desarrollo de Scripts </li>
-                                <li>• Gestión del cambio y adopción tecnológica</li>
-                            </ul>
+                        <h3 class="font-display text-lg font-bold mt-4">Automatización de procesos</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Workflows automatizados que reducen el tiempo de procesamiento en un 70%.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-2">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-chart-column thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">BUSINESS INTELLIGENCE</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Power BI</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Looker Studio</span>
                         </div>
+                        <h3 class="font-display text-lg font-bold mt-4">Dashboards ejecutivos</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Reportes en tiempo real que mejoraron la toma de decisiones estratégicas.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-3">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-bolt thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">RENDIMIENTO</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Scripts</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Optimización</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold mt-4">Optimización de scripts</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Menos consumo de recursos, sin cuellos de botella y mejor rendimiento general.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-4">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-robot thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">CONVERSACIÓN</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Telegram</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">WhatsApp</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold mt-4">Desarrollo de chatbots</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Atención al cliente, soporte técnico, pedidos y reservas las 24 horas.
+                        </p>
+                    </div>
+                </article>
+
+                <a href="soluciones.html" class="project-card group block bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-5">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-boxes-stacked thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">CATÁLOGO</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">9 soluciones</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">A medida</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold mt-4">Sistemas administrativos</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            CRM, asistencia, almacén, trazabilidad, veterinaria, eventos, gimnasio y ESP32. Conoce lo que he construido.
+                        </p>
+                        <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark group-hover:gap-3 transition-all">
+                            Explorar soluciones <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="soluciones.html#esp32" class="project-card group block bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover" data-reveal>
+                    <div class="project-thumb thumb-6">
+                        <div class="thumb-grid" aria-hidden="true"></div>
+                        <i class="fa-solid fa-microchip thumb-icon" aria-hidden="true"></i>
+                        <span class="thumb-label">HARDWARE</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">ESP32</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">IoT</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold mt-4">Interfaces ESP32</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Control de sirenas, luces y sensores de agua y gas conectados a la nube.
+                        </p>
+                        <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark group-hover:gap-3 transition-all">
+                            Ver sistemas de monitoreo <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <p class="text-center text-sm text-muted mt-10" data-reveal>
+                <i class="fa-solid fa-circle-info text-accent mr-2" aria-hidden="true"></i>
+                ¿Quieres ver capturas reales o el código de alguno? <a href="#contacto" class="font-semibold text-accent-dark underline underline-offset-4">Pídemelo</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why work with me -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal>
+                <p class="eyebrow"><span class="w-6 h-px bg-accent"></span> Por qué trabajar conmigo</p>
+                <h2 class="section-title mt-4">Compromiso de principio a fin</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-14 grid-reveal">
+                <div data-reveal>
+                    <div class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
+                    <h3 class="font-display font-bold mt-5">Implementación ágil</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-2">Metodología práctica que reduce tiempos sin sacrificar calidad.</p>
+                </div>
+                <div data-reveal>
+                    <div class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-industry" aria-hidden="true"></i></div>
+                    <h3 class="font-display font-bold mt-5">Experiencia real</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-2">He trabajado con retail, manufactura, salud, mayoristas y startups.</p>
+                </div>
+                <div data-reveal>
+                    <div class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                    <h3 class="font-display font-bold mt-5">Seguridad y cuidado</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-2">Buenas prácticas para proteger la información de tu empresa.</p>
+                </div>
+                <div data-reveal>
+                    <div class="w-14 h-14 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-xl"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+                    <h3 class="font-display font-bold mt-5">Acompañamiento</h3>
+                    <p class="text-sm text-muted leading-relaxed mt-2">Soporte posterior y mejora continua, no solo entrega y adiós.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies -->
+    <section class="py-20 bg-surface border-y border-slate-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center eyebrow justify-center" data-reveal><span class="w-6 h-px bg-accent"></span> Tecnologías que domino</p>
+
+            <div class="mt-10 marquee" data-reveal>
+                <div class="marquee-track">
+                    <div class="flex">
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="Microsoft SQL Server" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="PHP" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://seeklogo.com/images/G/google-looker-logo-B27BD25E4E-seeklogo.com.png" alt="Looker Studio" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.worldvectorlogo.com/logos/espressif-systems.svg" alt="ESP32" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n" loading="lazy"></div>
+                    </div>
+                    <div class="flex" aria-hidden="true">
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://seeklogo.com/images/G/google-looker-logo-B27BD25E4E-seeklogo.com.png" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.worldvectorlogo.com/logos/espressif-systems.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy"></div>
+                        <div class="logo-item"><img src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="" loading="lazy"></div>
                     </div>
                 </div>
-                <div class="slide-in-right">
-                    <div class="bg-white rounded-2xl p-8 shadow-lg">
-                        <h3 class="text-2xl font-semibold text-primary mb-6">¿Por qué elegirnos?</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-start space-x-4">
-                                <div
-                                    class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-check text-accent text-sm"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-primary">Experiencia Comprobada</h4>
-                                    <p class="text-sm text-gray-600">Más de 100 proyectos exitosos en diversos sectores
-                                    </p>
-                                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="py-24 bg-ink text-white relative overflow-hidden">
+        <div class="absolute left-1/3 bottom-0 w-96 h-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl" data-reveal>
+                <p class="eyebrow text-accent"><span class="w-6 h-px bg-accent"></span> Contacto</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mt-4">¿Hablemos de <span class="text-gradient">tu proyecto?</span></h2>
+                <p class="mt-4 text-white/65 text-lg">Cuéntame qué necesitas y te respondo con una propuesta concreta.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-10 mt-14">
+                <div class="lg:col-span-2 space-y-8" data-reveal>
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <span class="w-12 h-12 shrink-0 rounded-xl bg-white/5 border border-white/10 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/40 font-semibold">Email</p>
+                                <a href="mailto:devtrendmx@gmail.com" class="text-white/85 hover:text-accent transition-colors break-all">devtrendmx@gmail.com</a>
                             </div>
-                            <div class="flex items-start space-x-4">
-                                <div
-                                    class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-check text-accent text-sm"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-primary">Enfoque Personalizado</h4>
-                                    <p class="text-sm text-gray-600">Soluciones adaptadas a las necesidades específicas
-                                        de tu negocio</p>
-                                </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="w-12 h-12 shrink-0 rounded-xl bg-white/5 border border-white/10 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/40 font-semibold">Teléfono</p>
+                                <a href="tel:+525532093342" class="text-white/85 hover:text-accent transition-colors">55 3209 3342</a>
                             </div>
-                            <div class="flex items-start space-x-4">
-                                <div
-                                    class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-check text-accent text-sm"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-primary">Soporte Continuo</h4>
-                                    <p class="text-sm text-gray-600">Acompañamiento post-implementación y mejora
-                                        continua</p>
-                                </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="w-12 h-12 shrink-0 rounded-xl bg-white/5 border border-white/10 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-white/40 font-semibold">Horario</p>
+                                <p class="text-white/85">Lunes a viernes · 9:00 – 18:00</p>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Benefits Section -->
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-4xl font-bold text-primary mb-4">Beneficios de Trabajar con Nosotros</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Transformamos tu inversión en resultados tangibles para tu negocio
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="text-center fade-in">
-                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-rocket text-3xl text-accent"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-primary mb-4">Implementación Rápida</h3>
-                    <p class="text-gray-600">
-                        Metodología ágil que reduce los tiempos de implementación sin comprometer la calidad.
-                    </p>
-                </div>
-
-                <div class="text-center fade-in">
-                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-industry text-3xl text-accent"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-primary mb-4">Amplia Experiencia</h3>
-                    <p class="text-gray-600">
-                        Hemos trabajado con más de 80 empresas , retail, manufactura, mayoristas, salud, startups, y
-                        más.
-                    </p>
-                </div>
-
-                <div class="text-center fade-in">
-                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-shield-alt text-3xl text-accent"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-primary mb-4">Seguridad Total</h3>
-                    <p class="text-gray-600">
-                        Implementamos las mejores prácticas de seguridad para proteger tu información empresarial.
-                    </p>
-                </div>
-
-                <div class="text-center fade-in">
-                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-headset text-3xl text-accent"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-primary mb-4">Soporte </h3>
-                    <p class="text-gray-600">
-                        Equipo de soporte técnico disponible para resolver cualquier inconveniente.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portafolio" class="py-20 bg-neutral">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-4xl font-bold text-primary mb-4">Catálogo de Soluciones </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Algunos de nuestros proyectos más destacados y los resultados obtenidos
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJYS_zMQ0F-vwQ95E-oOwK3mutwX1E8oaQRw&s')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Automatización de Procesos </h3>
-                        <p class="text-gray-600 mb-4">
-                            Implementación de workflows automatizados que reducen el tiempo de procesamiento en un 70%
-                            desarrollados en N8N o Python.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
+                    <div class="rounded-2xl border border-accent/25 bg-accent/10 p-6">
+                        <h3 class="font-display text-lg font-bold">¿Necesitas respuesta rápida?</h3>
+                        <p class="text-sm text-white/60 mt-2">Escríbeme por WhatsApp y vemos tu caso en unos minutos.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+conocer+m%C3%A1s+sobre+tus+servicios&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 bg-accent text-ink font-display font-bold px-5 py-3 rounded-xl hover:bg-accent-dark hover:text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                            Escribir por WhatsApp
+                        </a>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://hellomidia.com.br/wp-content/uploads/2024/07/dashboard-google-ads.jpeg')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Dashboard Ejecutivos Personalizados</h3>
-                        <p class="text-gray-600 mb-4">
-                            Desarrollo de reportes en tiempo real que mejoraron la toma de decisiones estratégicas
-                            diseñados en Power BI o looker studio.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZGV2fGVufDB8fDB8fHww')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Optimización de Scripts</h3>
-                        <p class="text-gray-600 mb-4">
-                            Scripts optimizados consumen menos recursos, evitando cuellos de botella en la plataforma y
-                            mejorando el rendimiento general.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- New Row of Cards -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://cloudfront-us-east-1.images.arcpublishing.com/infobae/WPSCYVZDRZF4FGD6E4ZQFFZWVM.jpg')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Desarrollo de Chatbots </h3>
-                        <p class="text-gray-600 mb-4">
-                            Desarrollamos chatbots para plataformas como Telegram y WhatsApp. para atencion al cliente y
-                            soporte técnico, para tomar pedidos o hacer reservas.
-
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Migración de Datos</h3>
-                        <p class="text-gray-600 mb-4">
-                            Transición segura de sistemas legacy a la nube, asegurando integridad y disponibilidad de la
-                            información.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale fade-in">
-                    <div class="h-48 bg-cover bg-center"
-                        style="background-image: url('https://i0.wp.com/randomnerdtutorials.com/wp-content/uploads/2022/10/ESP32-Getting-Started.jpg?resize=1024%2C576&quality=100&strip=all&ssl=1')">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold text-primary mb-3">Interfaces ESP32</h3>
-                        <p class="text-gray-600 mb-4">
-                            Desarrollamos interfaces para ESP32 para controlar dispositivos como sirenas, luces,
-                            sensores de agua y gas.
-                        </p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-accent font-semibold"> </span>
-                            <span class="text-sm text-gray-500"> </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Additional Services Section -->
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-4xl font-bold text-primary mb-4">Servicios Adicionales</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Servicios tecnológicos integrales
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="text-center p-6 bg-light-gray/20 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-palette text-2xl text-accent"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold text-primary mb-3">Diseño Web</h3>
-                    <p class="text-gray-600 text-sm">
-                        Sitios web modernos y responsivos que complementan tu presencia digital.
-                    </p>
-                </div>
-
-                <div class="text-center p-6 bg-light-gray/20 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-laptop-code text-2xl text-accent"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold text-primary mb-3">Software a Medida</h3>
-                    <p class="text-gray-600 text-sm">
-                        Desarrollo de aplicaciones personalizadas para necesidades específicas.
-                    </p>
-                </div>
-
-                <div class="text-center p-6 bg-light-gray/20 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-chart-bar text-2xl text-accent"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold text-primary mb-3">Chat bots</h3>
-                    <p class="text-gray-600 text-sm">
-                        Chatbtots que atienden tu negocio 24/7, captura automaticamente informacion relevante de tu
-                        cliente de whatsapp a una base de datos.
-                    </p>
-                </div>
-
-                <div class="text-center p-6 bg-light-gray/20 rounded-xl hover-scale fade-in">
-                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-file-alt text-2xl text-accent"></i>
-                    </div>
-                    <h3 class="text-lg font-semibold text-primary mb-3">Scripts en ESP32</h3>
-                    <p class="text-gray-600 text-sm">
-                        Creamos sistemas embebidos personalizados que permiten automatizar procesos, monitorear
-                        variables en tiempo real y conectar dispositivos físicos a plataformas en la nube.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Technology Carousel -->
-            <div class="mt-16 fade-in">
-                <h3 class="text-2xl font-semibold text-primary text-center mb-8">Tecnologías que Dominamos</h3>
-                <div class="carousel">
-                    <div class="carousel-track">
-                        <!-- Logos duplicados para efecto infinito -->
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
-                                alt="Oracle">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
-                                alt="Microsoft SQL">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="PHP">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                alt="Python">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                                alt="MySQL">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                alt="HTML5">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://seeklogo.com/images/G/google-looker-logo-B27BD25E4E-seeklogo.com.png"
-                                alt="Looker Studio">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.worldvectorlogo.com/logos/espressif-systems.svg" alt="Excel">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                alt="JavaScript">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png"
-                                alt="n8n">
-                        </div>
-                        <!-- Duplicados para efecto infinito -->
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
-                                alt="Oracle">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
-                                alt="Microsoft SQL">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="PHP">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                alt="Python">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                                alt="MySQL">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                alt="HTML5">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://seeklogo.com/images/G/google-looker-logo-B27BD25E4E-seeklogo.com.png"
-                                alt="Looker Studio">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg/512px-Microsoft_Office_Excel_%282019%E2%80%93present%29.svg.png"
-                                alt="Excel">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                alt="JavaScript">
-                        </div>
-                        <div class="logo-item">
-                            <img src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png"
-                                alt="n8n">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contacto" class="py-20 bg-neutral">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-4xl font-bold text-primary mb-4">¿Listo para Digitalizar tu empresa?</h2>
-                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    Contáctanos hoy mismo y descubre cómo podemos llevar tu negocio al siguiente nivel
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-12">
-                <div class="slide-in-left">
-                    <div class="bg-white rounded-2xl p-8 shadow-lg">
-                        <h3 class="text-2xl font-semibold text-primary mb-6">Envíanos un Mensaje</h3>
-                        <form class="space-y-6">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
-                                    <input type="text"
-                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-                                        placeholder="Tu nombre">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Correo
-                                        Electrónico</label>
-                                    <input type="email"
-                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-                                        placeholder="tu@email.com">
-                                </div>
+                <div class="lg:col-span-3" data-reveal>
+                    <form id="contact-form" class="bg-white text-ink rounded-2xl p-6 sm:p-8 shadow-lift space-y-5" novalidate>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nombre" class="block text-sm font-semibold mb-2">Nombre completo</label>
+                                <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-surface focus:bg-white focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Empresa</label>
-                                <input type="text"
-                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-                                    placeholder="Nombre de tu empresa">
+                                <label for="email" class="block text-sm font-semibold mb-2">Correo electrónico</label>
+                                <input id="email" name="email" type="email" required autocomplete="email" placeholder="tu@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-surface focus:bg-white focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
                             </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
-                                <textarea rows="5"
-                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-                                    placeholder="Cuéntanos sobre tu proyecto..."></textarea>
-                            </div>
-                            <button type="submit"
-                                class="w-full bg-accent hover:bg-accent/90 text-white py-4 rounded-lg font-semibold transition-all hover-scale">
-                                Enviar Mensaje
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <div class="slide-in-right">
-                    <div class="space-y-8">
+                        </div>
                         <div>
-                            <h3 class="text-2xl font-semibold text-primary mb-6">Información de Contacto</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-envelope text-accent"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-primary">Email</h4>
-                                        <p class="text-gray-600">devtrendmx@gmail.com</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-phone text-accent"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-primary">Teléfono</h4>
-                                        <p class="text-gray-600">55 3209 3342</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
-                                        <i class="fas fa-clock text-accent"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-primary">Horario</h4>
-                                        <p class="text-gray-600">Lun - Vie: 9:00 AM - 6:00 PM</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <label for="empresa" class="block text-sm font-semibold mb-2">Empresa <span class="font-normal text-muted">(opcional)</span></label>
+                            <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-surface focus:bg-white focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition">
                         </div>
-
-                        <div class="bg-white rounded-2xl p-8 shadow-lg">
-                            <h4 class="text-xl font-semibold text-primary mb-4">¿Necesitas una Consulta Urgente?</h4>
-                            <p class="text-gray-600 mb-6">
-                                Nuestro equipo de expertos está disponible para consultas de emergencia y soporte
-                                crítico.
-                            </p>
-                            <button
-                                class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-lg font-semibold transition-all">
-                                Llamar Ahora: 55 3209 3342
-                            </button>
+                        <div>
+                            <label for="mensaje" class="block text-sm font-semibold mb-2">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Cuéntame sobre tu proyecto..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-surface focus:bg-white focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition resize-y"></textarea>
                         </div>
-                    </div>
+                        <p id="form-status" role="status" aria-live="polite" class="hidden text-sm rounded-xl px-4 py-3"></p>
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-accent text-ink font-display font-bold px-6 py-4 rounded-xl hover:bg-accent-dark hover:text-white transition-colors">
+                            Enviar mensaje
+                            <i class="fa-solid fa-paper-plane text-sm" aria-hidden="true"></i>
+                        </button>
+                        <p class="text-xs text-muted text-center">
+                            El formulario abre tu app de correo. También puedes escribirme directamente a
+                            <a href="mailto:devtrendmx@gmail.com" class="font-semibold text-accent-dark underline underline-offset-2">devtrendmx@gmail.com</a>.
+                        </p>
+                    </form>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-primary text-white py-12">
+    <footer class="bg-[#07131F] text-white/70 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div>
-                    <img src="images/logo.png" alt="NetSuite Logo" class="h-12 w-auto mb-4">
-                    <p class="text-white/80 mb-4">
-                        Transformamos los DATOS en una ventaja competitiva con soluciones personalizadas y soporte
-                        experto.
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="md:col-span-1">
+                    <a href="#inicio" class="inline-flex items-center gap-3" aria-label="Devtrendmx - Inicio">
+                        <span class="w-10 h-10 rounded-xl bg-accent text-ink flex items-center justify-center font-display text-xl font-extrabold">D</span>
+                        <span class="font-display text-lg font-extrabold text-white">Devtrendmx</span>
+                    </a>
+                    <p class="mt-5 text-sm leading-relaxed">
+                        Consultoría IT independiente. Transformo datos en ventajas competitivas con soluciones
+                        personalizadas y acompañamiento experto.
                     </p>
-                    <div class="flex space-x-4">
-                        <a href="#"
-                            class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
-                            <i class="fab fa-facebook"></i>
-                        </a>
+                    <div class="flex gap-3 mt-6">
+                        <a href="https://api.whatsapp.com/send/?phone=5532093342" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                        <a href="mailto:devtrendmx@gmail.com" aria-label="Correo electrónico" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                        <a href="tel:+525532093342" aria-label="Llamar por teléfono" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Servicios</h4>
-                    <ul class="space-y-2 text-white/80">
-                        <li><a href="#" class="hover:text-accent transition-colors">Personalización de reportes</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Script Development</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Gestión de Datos</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Integración de Sistemas</a></li>
+                    <h4 class="text-white font-display font-bold mb-5">Servicios</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#servicios" class="hover:text-accent transition-colors">Reportes y dashboards</a></li>
+                        <li><a href="#servicios" class="hover:text-accent transition-colors">Automatización y scripts</a></li>
+                        <li><a href="#servicios" class="hover:text-accent transition-colors">Gestión de datos</a></li>
+                        <li><a href="#servicios" class="hover:text-accent transition-colors">Integración de sistemas</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Empresa</h4>
-                    <ul class="space-y-2 text-white/80">
-                        <li><a href="#" class="hover:text-accent transition-colors">Sobre Nosotros</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Casos de Éxito</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Carreras</a></li>
+                    <h4 class="text-white font-display font-bold mb-5">Navegación</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#nosotros" class="hover:text-accent transition-colors">Sobre mí</a></li>
+                        <li><a href="#portafolio" class="hover:text-accent transition-colors">Proyectos</a></li>
+                        <li><a href="soluciones.html" class="hover:text-accent transition-colors text-accent">Soluciones a medida</a></li>
+                        <li><a href="#contacto" class="hover:text-accent transition-colors">Contacto</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Soporte</h4>
-                    <ul class="space-y-2 text-white/80">
-                        <li><a href="#" class="hover:text-accent transition-colors">Centro de Ayuda</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Documentación</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Contacto</a></li>
-                        <li><a href="#" class="hover:text-accent transition-colors">Términos y Condiciones</a></li>
-                    </ul>
+                    <h4 class="text-white font-display font-bold mb-5">Contacto rápido</h4>
+                    <p class="text-sm leading-relaxed">Lunes a viernes<br>9:00 – 18:00</p>
+                    <a href="tel:+525532093342" class="inline-block mt-4 text-sm font-semibold text-accent hover:text-white transition-colors">55 3209 3342</a>
                 </div>
             </div>
 
-            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
-                <p>&copy; 2025 Devtrendmx. Todos los derechos reservados.</p>
+            <div class="border-t border-white/10 mt-12 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
+                <p>&copy; <span id="year">2026</span> Devtrendmx. Todos los derechos reservados.</p>
+                <p>Hecho con atención al detalle.</p>
             </div>
         </div>
     </footer>
 
-    <!-- WhatsApp Floating Button -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+conocer+m%C3%A1s+sobre+sus+servicios+de+Programaci%C3%B3n&type=phone_number&app_absent=0"
-            target="_blank"
-            class="bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-xl transition-all duration-300 hover:scale-110 flex items-center justify-center pulse">
-            <i class="fab fa-whatsapp text-2xl"></i>
-        </a>
-    </div>
+    <!-- WhatsApp floating button -->
+    <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+conocer+m%C3%A1s+sobre+tus+servicios&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-xl flex items-center justify-center transition-transform duration-300 hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+    </a>
 
     <script src="script.js"></script>
 </body>

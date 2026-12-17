@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones a medida | Devtrendmx</title>
+    <meta name="description" content="Catálogo de sistemas a medida: CRM, asistencia, almacén, lotes y caducidades, veterinaria, eventos y gimnasio, además de monitoreo con ESP32.">
+    <meta name="theme-color" content="#0B1B2B">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Soluciones a medida | Devtrendmx">
+    <meta property="og:description" content="Sistemas administrativos y soluciones ESP32 construidas para operaciones reales.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1B2B'/%3E%3Cpath d='M20 15h24v9H28v5h13v9H28v11h-8V15z' fill='%2340B192'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0B1B2B',
+                        'ink-2': '#12293D',
+                        accent: '#40B192',
+                        'accent-dark': '#2E8F75',
+                        'accent-soft': '#E8F6F1',
+                        surface: '#F6F8FA',
+                        muted: '#5B6B7B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -14px rgba(11, 27, 43, 0.14)',
+                        lift: '0 26px 50px -20px rgba(11, 27, 43, 0.32)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+        }
+
+        ::selection {
+            background: #40B192;
+            color: #0B1B2B;
+        }
+
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #2E8F75;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.035em;
+            color: #0B1B2B;
+        }
+
+        .hero-glow {
+            background:
+                radial-gradient(60% 55% at 12% 0%, rgba(64, 177, 146, .22), transparent 70%),
+                radial-gradient(50% 45% at 92% 18%, rgba(56, 110, 150, .35), transparent 72%);
+        }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+            mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(100deg, #7FE3C6, #40B192 60%, #8ED1E8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .js [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+            transition-delay: var(--delay, 0s);
+        }
+
+        .js [data-reveal].is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .js .grid-reveal [data-reveal]:nth-child(2) { --delay: .07s; }
+        .js .grid-reveal [data-reveal]:nth-child(3) { --delay: .14s; }
+        .js .grid-reveal [data-reveal]:nth-child(4) { --delay: .21s; }
+        .js .grid-reveal [data-reveal]:nth-child(5) { --delay: .28s; }
+        .js .grid-reveal [data-reveal]:nth-child(6) { --delay: .35s; }
+        .js .grid-reveal [data-reveal]:nth-child(7) { --delay: .42s; }
+
+        .card-hover {
+            transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .35s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 26px 50px -22px rgba(11, 27, 43, .28);
+        }
+
+        .sol-thumb {
+            position: relative;
+            height: 10.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sol-thumb::after {
+            content: '';
+            position: absolute;
+            width: 13rem;
+            height: 13rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .14);
+            filter: blur(30px);
+            right: -3rem;
+            top: -5rem;
+        }
+
+        .thumb-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .10) 1px, transparent 1px);
+            background-size: 26px 26px;
+            -webkit-mask-image: linear-gradient(135deg, #000, transparent 75%);
+            mask-image: linear-gradient(135deg, #000, transparent 75%);
+        }
+
+        .sol-icon {
+            position: relative;
+            z-index: 1;
+            font-size: 3.4rem;
+            color: rgba(255, 255, 255, .92);
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .18));
+            transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .card-hover:hover .sol-icon {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .thumb-label {
+            position: absolute;
+            z-index: 1;
+            left: 1.25rem;
+            bottom: 1rem;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            color: rgba(255, 255, 255, .8);
+        }
+
+        .sol-1 { background: linear-gradient(135deg, #155E75, #0891B2); }
+        .sol-2 { background: linear-gradient(135deg, #4338CA, #818CF8); }
+        .sol-3 { background: linear-gradient(135deg, #0F766E, #2DD4BF); }
+        .sol-4 { background: linear-gradient(135deg, #7C2D12, #EA580C); }
+        .sol-5 { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+        .sol-6 { background: linear-gradient(135deg, #6D28D9, #A855F7); }
+        .sol-7 { background: linear-gradient(135deg, #166534, #22C55E); }
+        .sol-8 { background: linear-gradient(135deg, #BE123C, #F43F5E); }
+        .sol-9 { background: linear-gradient(135deg, #365314, #84CC16); }
+
+        .filter-btn {
+            border: 1px solid #E2E8F0;
+            background: #fff;
+            color: #334155;
+            font-size: .875rem;
+            font-weight: 600;
+            padding: .6rem 1.1rem;
+            border-radius: 9999px;
+            transition: all .25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #40B192;
+            color: #2E8F75;
+        }
+
+        .filter-btn.is-active {
+            background: #0B1B2B;
+            border-color: #0B1B2B;
+            color: #fff;
+        }
+
+        .site-nav {
+            transition: box-shadow .3s ease, background-color .3s ease;
+        }
+
+        .site-nav.is-scrolled {
+            background-color: rgba(255, 255, 255, .97);
+            box-shadow: 0 10px 30px rgba(11, 27, 43, .08);
+        }
+
+        #mobile-menu:not(.hidden) {
+            animation: menuIn .25s ease-out;
+        }
+
+        @keyframes menuIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="bg-white text-ink font-sans">
+
+    <!-- Navigation -->
+    <nav class="site-nav fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-[76px]">
+                <a href="index.html" class="flex items-center" aria-label="Devtrendmx - Inicio">
+                    <img src="images/logo.png" alt="Devtrendmx" class="h-10 w-auto">
+                </a>
+
+                <div class="hidden md:flex items-center gap-7">
+                    <a href="index.html#inicio" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Inicio</a>
+                    <a href="index.html#servicios" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Servicios</a>
+                    <a href="index.html#nosotros" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Sobre mí</a>
+                    <a href="index.html#portafolio" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Proyectos</a>
+                    <a href="soluciones.html" class="text-sm font-bold text-accent-dark" aria-current="page">Soluciones</a>
+                    <a href="index.html#contacto" class="text-sm font-medium text-ink/80 hover:text-accent transition-colors">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="index.html#contacto" class="hidden sm:inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-accent hover:text-ink transition-colors">
+                        Hablemos
+                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                    <button id="menu-toggle" type="button" class="md:hidden w-11 h-11 rounded-xl border border-slate-200 text-ink flex items-center justify-center" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden absolute top-full inset-x-0 bg-white border-b border-slate-100 shadow-soft">
+            <div class="px-4 sm:px-6 py-5 flex flex-col gap-1">
+                <a href="index.html#inicio" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Inicio</a>
+                <a href="index.html#servicios" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Servicios</a>
+                <a href="index.html#nosotros" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Sobre mí</a>
+                <a href="index.html#portafolio" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Proyectos</a>
+                <a href="soluciones.html" class="py-3 px-3 rounded-lg text-accent-dark bg-accent-soft font-semibold">Soluciones</a>
+                <a href="index.html#contacto" class="py-3 px-3 rounded-lg text-ink hover:bg-surface hover:text-accent font-medium">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-ink text-white pt-32 pb-20">
+        <div class="absolute inset-0 hero-glow" aria-hidden="true"></div>
+        <div class="absolute inset-0 grid-pattern" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-white/55 hover:text-accent transition-colors">
+                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                Volver al inicio
+            </a>
+
+            <div class="max-w-3xl mt-8" data-reveal>
+                <p class="eyebrow text-accent"><span class="w-6 h-px bg-accent"></span> Catálogo de soluciones</p>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] mt-4">
+                    Sistemas construidos <span class="text-gradient">a medida</span>
+                </h1>
+                <p class="mt-6 text-lg text-white/65 leading-relaxed">
+                    Soluciones reales para ordenar operaciones y medir lo que importa: desde la administración de un
+                    negocio hasta el monitoreo remoto con ESP32.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="#administrativos" class="inline-flex items-center justify-center gap-2 bg-accent text-ink font-display font-bold px-6 py-3.5 rounded-xl hover:bg-accent-dark hover:text-white transition-colors">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        Sistemas administrativos
+                    </a>
+                    <a href="#esp32" class="inline-flex items-center justify-center gap-2 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                        Soluciones ESP32
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-x-8 gap-y-3 mt-10 border-t border-white/10 pt-6 text-sm text-white/50">
+                    <span><i class="fa-solid fa-check text-accent mr-2" aria-hidden="true"></i>7 sistemas administrativos</span>
+                    <span><i class="fa-solid fa-check text-accent mr-2" aria-hidden="true"></i>2 soluciones ESP32</span>
+                    <span><i class="fa-solid fa-check text-accent mr-2" aria-hidden="true"></i>Diseñados para operación real</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+                <div>
+                    <p class="eyebrow"><span class="w-6 h-px bg-accent"></span> Explora el catálogo</p>
+                    <h2 class="section-title mt-3">Todas las soluciones</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar soluciones">
+                    <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos <span class="opacity-60">9</span></button>
+                    <button type="button" class="filter-btn" data-filter="admin" aria-pressed="false">Administrativos <span class="opacity-60">7</span></button>
+                    <button type="button" class="filter-btn" data-filter="esp32" aria-pressed="false">ESP32 / IoT <span class="opacity-60">2</span></button>
+                </div>
+            </div>
+
+            <!-- Sistemas administrativos -->
+            <div id="administrativos" data-filter-item="admin" class="mt-14 scroll-mt-28">
+                <div class="flex items-center gap-4" data-reveal>
+                    <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-lg"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="font-display text-xl font-extrabold">Sistemas administrativos</h3>
+                        <p class="text-sm text-muted">Control, trazabilidad y reportes para la operación diaria.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 grid-reveal">
+                    <!-- Ajusta las características según lo que realmente hace cada sistema -->
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-1">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-boxes-stacked sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">ALMACÉN</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Sistema de administración de almacén</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Control de inventario, entradas y salidas con trazabilidad por producto y ubicación.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Registro de entradas y salidas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Inventario actualizado</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Alertas de stock mínimo</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Reportes de movimientos</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Base de datos</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Reportes</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+administraci%C3%B3n+de+almac%C3%A9n&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de almacén por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-2">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-calendar-days sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">EVENTOS</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Administración de salón de eventos</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Reservas, clientes y pagos organizados en un solo lugar para tu salón.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Calendario de eventos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Registro de clientes y contratos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Control de pagos y adeudos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Reporte de ocupación</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Calendario</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Reportes</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+administraci%C3%B3n+de+sal%C3%B3n+de+eventos&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de eventos por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-3">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-dumbbell sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">GIMNASIO</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Administración de gimnasio</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Membresías, asistencia y seguimiento de alumnos con indicadores claros.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Altas y renovaciones</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Control de asistencia</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Historial por alumno</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Indicadores de ingresos</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Dashboards</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Automatización</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+administraci%C3%B3n+de+gimnasio&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de gimnasio por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-6">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-users sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">CRM</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">CRM de clientes y ventas</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Clientes, oportunidades y seguimiento en un solo lugar, con recordatorios para no perder ventas.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Registro de leads y contactos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Embudo y etapas de venta</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Recordatorios de seguimiento</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Reporte de conversión</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Base de datos</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">n8n</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+CRM+de+clientes+y+ventas&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar CRM por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-7">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-clock sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">ASISTENCIA</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Control de asistencia y personal</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Entradas, salidas e incidencias del equipo, con reportes listos para nómina.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Registro de entradas y salidas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Horarios y turnos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Incidencias y retardos</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Reportes por periodo</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">QR / RFID</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Reportes</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+control+de+asistencia+y+personal&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de asistencia por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-8">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-barcode sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">TRAZABILIDAD</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Control de lotes y caducidades</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Trazabilidad por lote con códigos QR y alertas de vencimiento para retail o alimentos.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Registro de lotes y proveedores</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Códigos de barras y QR</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Alertas de caducidad</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Reportes de trazabilidad</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">QR / códigos</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Reportes</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+control+de+lotes+y+caducidades&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de lotes por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-9">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-paw sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">VETERINARIA</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">Administrativo</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Administración para veterinaria</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Pacientes, citas, historial y vacunas organizados para una clínica veterinaria.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Fichas de pacientes y tutores</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Agenda de citas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Historial clínico y vacunas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Recordatorios automáticos</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Base de datos</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Automatización</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+administraci%C3%B3n+para+veterinaria&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema para veterinaria por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- ESP32 / IoT -->
+            <div id="esp32" data-filter-item="esp32" class="mt-16 scroll-mt-28">
+                <div class="flex items-center gap-4" data-reveal>
+                    <span class="w-11 h-11 shrink-0 rounded-xl bg-accent-soft text-accent-dark flex items-center justify-center text-lg"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="font-display text-xl font-extrabold">Soluciones ESP32 / IoT</h3>
+                        <p class="text-sm text-muted">Sensores, alertas y datos en la nube para monitorear lo que no puedes ver.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-6 grid-reveal">
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-4">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-gas-pump sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">GAS</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">ESP32 / IoT</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Sistema de nivel de gas estacionario</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Monitoreo del nivel de gas en tanques estacionarios con alertas tempranas.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Lectura de sensores en tiempo real</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Alertas de nivel bajo y crítico</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Envío de datos a la nube</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Panel de monitoreo</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">ESP32</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">Sensores</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+nivel+de+gas+con+ESP32&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de gas por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft card-hover flex flex-col" data-reveal>
+                        <div class="sol-thumb sol-5">
+                            <div class="thumb-grid" aria-hidden="true"></div>
+                            <i class="fa-solid fa-droplet sol-icon" aria-hidden="true"></i>
+                            <span class="thumb-label">AGUA</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider text-accent-dark bg-accent-soft rounded-full px-3 py-1">ESP32 / IoT</span>
+                            <h4 class="font-display text-lg font-bold mt-4">Sistema de nivel de agua</h4>
+                            <p class="text-sm text-muted leading-relaxed mt-2">
+                                Medición y control del nivel de agua con alertas y visualización remota.
+                            </p>
+                            <ul class="mt-5 space-y-2 text-sm text-muted">
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Sensor de nivel continuo</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Alertas automáticas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Historial y gráficas</li>
+                                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs" aria-hidden="true"></i> Control de bombas (opcional)</li>
+                            </ul>
+                            <div class="mt-auto pt-6 flex items-end justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">ESP32</span>
+                                    <span class="text-[10px] font-semibold text-muted bg-surface rounded px-2 py-1">IoT</span>
+                                </div>
+                                <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+el+sistema+de+nivel+de+agua+con+ESP32&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark hover:text-accent" aria-label="Consultar sistema de agua por WhatsApp">
+                                    <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i> Consultar
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-ink text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8" data-reveal>
+                <div class="max-w-xl">
+                    <p class="eyebrow text-accent"><span class="w-6 h-px bg-accent"></span> ¿Tienes algo parecido en mente?</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-3">Construyamos tu solución</h2>
+                    <p class="text-white/65 mt-3 leading-relaxed">
+                        Dime qué proceso quieres ordenar o medir y lo analizamos juntos.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                    <a href="index.html#contacto" class="inline-flex items-center justify-center gap-2 bg-accent text-ink font-display font-bold px-6 py-3.5 rounded-xl hover:bg-accent-dark hover:text-white transition-colors">
+                        Enviar un mensaje
+                        <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+una+soluci%C3%B3n+a+medida&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-white/10 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#07131F] text-white/70 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="md:col-span-1">
+                    <a href="index.html" class="inline-flex items-center gap-3" aria-label="Devtrendmx - Inicio">
+                        <span class="w-10 h-10 rounded-xl bg-accent text-ink flex items-center justify-center font-display text-xl font-extrabold">D</span>
+                        <span class="font-display text-lg font-extrabold text-white">Devtrendmx</span>
+                    </a>
+                    <p class="mt-5 text-sm leading-relaxed">
+                        Consultoría IT independiente. Transformo datos en ventajas competitivas con soluciones
+                        personalizadas y acompañamiento experto.
+                    </p>
+                    <div class="flex gap-3 mt-6">
+                        <a href="https://api.whatsapp.com/send/?phone=5532093342" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                        <a href="mailto:devtrendmx@gmail.com" aria-label="Correo electrónico" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                        <a href="tel:+525532093342" aria-label="Llamar por teléfono" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent hover:text-ink flex items-center justify-center transition-colors"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold mb-5">Soluciones</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#administrativos" class="hover:text-accent transition-colors">Administrativos</a></li>
+                        <li><a href="#esp32" class="hover:text-accent transition-colors">ESP32 / IoT</a></li>
+                        <li><a href="index.html#portafolio" class="hover:text-accent transition-colors">Otros proyectos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold mb-5">Navegación</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html#nosotros" class="hover:text-accent transition-colors">Sobre mí</a></li>
+                        <li><a href="index.html#servicios" class="hover:text-accent transition-colors">Servicios</a></li>
+                        <li><a href="index.html#contacto" class="hover:text-accent transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold mb-5">Contacto rápido</h4>
+                    <p class="text-sm leading-relaxed">Lunes a viernes<br>9:00 – 18:00</p>
+                    <a href="tel:+525532093342" class="inline-block mt-4 text-sm font-semibold text-accent hover:text-white transition-colors">55 3209 3342</a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-12 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
+                <p>&copy; <span id="year">2026</span> Devtrendmx. Todos los derechos reservados.</p>
+                <p>Hecho con atención al detalle.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://api.whatsapp.com/send/?phone=5532093342&text=Hola%2C+me+interesa+una+soluci%C3%B3n+a+medida&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-xl flex items-center justify-center transition-transform duration-300 hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
